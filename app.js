@@ -251,8 +251,60 @@
     return () => observer.disconnect();
   }
 
+  function setupDocumentNavigation() {
+    const links = [...document.querySelectorAll('.doc-nav a[href^="#"]')];
+    const sections = links
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+    if (!links.length || !sections.length) return;
+
+    const selectLink = (id) => {
+      links.forEach((link) => {
+        const selected = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("is-active", selected);
+        if (selected) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => selectLink(link.getAttribute("href").slice(1)));
+    });
+
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) selectLink(visible.target.id);
+      },
+      { rootMargin: "-18% 0px -68% 0px", threshold: [0.01, 0.25, 0.6] }
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  function setupTemplatePreview() {
+    const title = document.querySelector("title");
+    if (title?.textContent.includes("{{TITLE}}")) {
+      title.textContent = "상세 문서 UI 템플릿 — Heosi 개발 허브";
+    }
+
+    document.querySelectorAll("[data-template-preview]").forEach((element) => {
+      const preview = element.dataset.templatePreview;
+      if (!preview) return;
+      if (element instanceof HTMLMetaElement) {
+        if (element.content.includes("{{")) element.content = preview;
+      } else if (element.textContent.includes("{{")) {
+        element.textContent = preview;
+      }
+    });
+  }
+
   function initialize() {
     observeReveals();
+    setupTemplatePreview();
+    setupDocumentNavigation();
     const data = window.DEV_HUB_DATA;
     if (data && document.querySelector("#document-sections")) {
       const title = document.querySelector("#site-title");

@@ -3,40 +3,103 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="{{TITLE}} — Heosi Dev Archive 문서" />
-    <title>{{TITLE}} — Heosi Dev Archive</title>
+    <meta name="description" content="{{TITLE}} — Heosi 개발 허브 상세 문서" data-template-preview="표와 흐름을 우선하는 Heosi 개발 허브 상세 문서 UI 템플릿" />
+    <title>{{TITLE}} — Heosi 개발 허브</title>
     <link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../docs.css" />
   </head>
-  <body class="doc-body">
+  <body class="doc-page doc-page--reference">
     <a class="skip-link" href="#content">본문으로 건너뛰기</a>
-    <header class="topbar">
-      <a class="brand" href="../index.html"><img src="../assets/brand-mark.svg" width="28" height="28" alt="" /><span>Heosi Dev Archive</span></a>
-      <nav class="top-links" aria-label="문서 링크"><a href="../index.html#work">Work</a><a href="../index.html#library">Docs</a><a href="https://github.com/sohn93" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
-    </header>
-    <main class="doc-shell" id="content">
-      <header class="doc-hero">
-        <div><p class="eyebrow">DOCUMENT / {{SLUG}}</p><h1>{{TITLE}}</h1><p class="doc-lede">이 문서가 답하는 질문을 한두 문장으로 적습니다.</p></div>
-        <dl class="doc-meta"><div><dt>Status</dt><dd>Draft</dd></div><div><dt>Updated</dt><dd>{{DATE}}</dd></div><div><dt>Evidence</dt><dd>확인 필요</dd></div></dl>
-      </header>
-      <div class="doc-layout">
-        <aside class="doc-toc" aria-label="목차"><p>ON THIS PAGE</p><a href="#context">배경</a><a href="#decision">판단</a><a href="#evidence">근거</a></aside>
-        <article class="doc-content">
-          <section class="doc-section" id="context"><span class="doc-kicker">01 · CONTEXT</span><h2>배경과 문제</h2><p class="lead-copy">관찰한 사실과 해결하려는 문제를 적습니다.</p></section>
-          <section class="doc-section" id="decision"><span class="doc-kicker">02 · DECISION</span><h2>선택과 이유</h2><p>대안, 선택 이유, 포기한 것을 적습니다.</p></section>
-          <section class="doc-section" id="evidence">
-            <span class="doc-kicker">03 · EVIDENCE</span><h2>검증과 남은 한계</h2><p>재현 가능한 근거와 확인하지 못한 항목을 구분합니다.</p>
-            <div class="callout"><strong>핵심 근거</strong><p>판단을 뒷받침하는 로그, 명령, 측정값과 실행 환경을 적습니다.</p></div>
-            <div class="table-scroll"><table><thead><tr><th>항목</th><th>결과</th><th>근거</th></tr></thead><tbody><tr><td>검증 이름</td><td>확인 필요</td><td>실행 날짜와 환경</td></tr></tbody></table></div>
-            <pre><code># 재현 명령 또는 짧은 예시
-command --example</code></pre>
-          </section>
-          <nav class="doc-next" aria-label="다음 문서"><a href="../index.html#library">← 문서 허브</a></nav>
-        </article>
+
+    <nav class="doc-nav" aria-label="문서 내비게이션">
+      <div class="doc-nav__inner">
+        <a href="../index.html">← 허브</a>
+        <a class="is-active" href="#summary">요약</a>
+        <a href="#structure">구조</a>
+        <a href="#sequence">적용 순서</a>
+        <a href="#verification">검증</a>
       </div>
+    </nav>
+
+    <main class="doc-main" id="content">
+      <header class="doc-header">
+        <p class="doc-eyebrow" data-template-preview="REFERENCE · DOCUMENT SYSTEM">REFERENCE · {{SLUG}}</p>
+        <h1 data-template-preview="상세 문서 UI 템플릿">{{TITLE}}</h1>
+        <p class="doc-summary">긴 설명 대신 표와 흐름으로 범위, 구조, 순서, 근거를 보여줍니다.</p>
+        <ul class="doc-meta" aria-label="문서 정보">
+          <li>Reference</li>
+          <li data-template-preview="2026-10-13">{{DATE}}</li>
+          <li>Local review</li>
+        </ul>
+      </header>
+
+      <dl class="fact-strip" aria-label="핵심 정보">
+        <div><dt>구성</dt><dd>4 sections</dd></div>
+        <div><dt>상태</dt><dd>Template</dd></div>
+        <div><dt>대상</dt><dd>Android</dd></div>
+        <div><dt>검증</dt><dd>Local</dd></div>
+      </dl>
+
+      <section class="doc-section" id="summary">
+        <div class="section-heading"><h2>요약</h2></div>
+        <div class="table-frame" role="region" aria-label="문서 범위 표" tabindex="0">
+          <table class="scope-matrix data-table">
+            <thead><tr><th>구분</th><th>포함</th><th>제외</th><th>소유</th></tr></thead>
+            <tbody>
+              <tr><td>Core</td><td class="matrix-yes">UI Flow</td><td class="matrix-no">장르 로직</td><td>Template</td></tr>
+              <tr><td>SDK</td><td class="matrix-yes">Adapter</td><td class="matrix-no">계정 시스템</td><td>Project</td></tr>
+              <tr><td>Build</td><td class="matrix-yes">Android</td><td class="matrix-no">iOS</td><td>Unity</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="evidence-note">예시 데이터 · 실제 문서는 확인된 범위만 표시</p>
+      </section>
+
+      <section class="doc-section" id="structure">
+        <div class="section-heading"><h2>구조</h2></div>
+        <figure class="flow-figure">
+          <div class="flow-lane">
+            <div class="flow-node"><small>01 · BASE</small><strong>Core</strong><span>UI · 저장 · 설정</span></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-node"><small>02 · ADAPTER</small><strong>SDK</strong><span>Firebase · Ads</span></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-node"><small>03 · OWNER</small><strong>Project</strong><span>장르 · 콘텐츠</span></div>
+          </div>
+          <figcaption class="figure-caption">의존 방향만 표시 · 구현 세부사항은 개별 문서에서 확인</figcaption>
+        </figure>
+      </section>
+
+      <section class="doc-section" id="sequence">
+        <div class="section-heading"><h2>적용 순서</h2></div>
+        <ol class="runbook-flow">
+          <li class="runbook-step"><span class="runbook-step__number">01</span><strong>준비</strong><span>식별자 · 환경</span></li>
+          <li class="runbook-step"><span class="runbook-step__number">02</span><strong>연결</strong><span>참조 · SDK</span></li>
+          <li class="runbook-step"><span class="runbook-step__number">03</span><strong>검증</strong><span>빌드 · 기기</span></li>
+        </ol>
+        <div class="callout"><strong>제한</strong>완료 여부는 실제 실행 근거가 있을 때만 표시합니다.</div>
+      </section>
+
+      <section class="doc-section" id="verification">
+        <div class="section-heading"><h2>검증</h2></div>
+        <div class="table-frame" role="region" aria-label="검증 결과 표" tabindex="0">
+          <table class="data-table">
+            <thead><tr><th>항목</th><th>상태</th><th>근거</th></tr></thead>
+            <tbody>
+              <tr><td>정적 검사</td><td><span class="status-chip status-chip--pass">PASS</span></td><td>검증 스크립트</td></tr>
+              <tr><td>모바일 레이아웃</td><td><span class="status-chip status-chip--pending">REVIEW</span></td><td>390 px</td></tr>
+              <tr><td>실기기</td><td><span class="status-chip status-chip--blocked">N/A</span></td><td>환경 필요</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="evidence-note">상태와 근거를 분리하고, 확인하지 못한 항목은 N/A로 남김</p>
+      </section>
+
+      <footer class="doc-footer">
+        <p>Template · placeholder data</p>
+        <a href="../index.html">문서 허브 →</a>
+      </footer>
     </main>
-    <footer class="site-footer"><div><img src="../assets/brand-mark.svg" width="26" height="26" alt="" /><strong>Heosi Dev Archive</strong></div><p>문서의 결론보다 재현 가능한 근거를 우선합니다.</p><a href="../index.html#library">문서 허브 →</a></footer>
+
     <script src="../app.js"></script>
   </body>
 </html>
-

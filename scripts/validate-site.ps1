@@ -52,6 +52,7 @@ $requiredFiles = @(
     'README.md',
     'index.html',
     'hub.css',
+    'docs.css',
     'style.css',
     'app.js',
     'data.js',
@@ -155,6 +156,37 @@ foreach ($html in $htmlFiles) {
     }
 }
 
+$documentTemplatePath = Join-Path $root 'templates/document.html'
+if (Test-Path -LiteralPath $documentTemplatePath) {
+    $documentTemplate = Get-Content -LiteralPath $documentTemplatePath -Raw -Encoding UTF8
+    $requiredTemplatePatterns = [ordered]@{
+        'new document stylesheet' = 'href="\.\./docs\.css"'
+        'document page shell' = 'class="doc-page doc-page--reference"'
+        'local document navigation' = 'class="doc-nav"'
+        'compact document header' = 'class="doc-header"'
+        'flat fact strip' = 'class="fact-strip"'
+        'scope matrix' = 'class="scope-matrix'
+        'architecture flow' = 'class="flow-lane"'
+        'runbook sequence' = 'class="runbook-flow"'
+        'evidence table' = 'class="data-table"'
+        'evidence note' = 'class="evidence-note"'
+        'document footer' = 'class="doc-footer"'
+        'title template token' = '\{\{TITLE\}\}'
+        'slug template token' = '\{\{SLUG\}\}'
+        'date template token' = '\{\{DATE\}\}'
+    }
+    foreach ($entry in $requiredTemplatePatterns.GetEnumerator()) {
+        if ($documentTemplate -notmatch $entry.Value) {
+            Add-Failure "templates/document.html missing $($entry.Key)"
+        }
+    }
+    foreach ($legacyClass in @('topbar', 'doc-hero', 'doc-layout', 'doc-toc')) {
+        if ($documentTemplate -match ('class="[^"]*\b' + [regex]::Escape($legacyClass) + '\b')) {
+            Add-Failure "templates/document.html still contains legacy class: $legacyClass"
+        }
+    }
+}
+
 $indexPath = Join-Path $root 'index.html'
 if (Test-Path -LiteralPath $indexPath) {
     $indexContent = Get-Content -LiteralPath $indexPath -Raw -Encoding UTF8
@@ -201,6 +233,11 @@ if (Test-Path -LiteralPath $rendererPath) {
         'card description' = 'class="card-description"'
         'card metadata row' = 'class="card-foot"'
         'card tag' = 'class="tag"'
+        'document navigation initializer' = 'function setupDocumentNavigation\(\)'
+        'document navigation selector' = '\.doc-nav a\[href\^="\#"\]'
+        'document navigation startup' = 'setupDocumentNavigation\(\);'
+        'template preview initializer' = 'function setupTemplatePreview\(\)'
+        'template preview startup' = 'setupTemplatePreview\(\);'
     }
     foreach ($entry in $requiredRendererPatterns.GetEnumerator()) {
         if ($rendererContent -notmatch $entry.Value) {
@@ -217,6 +254,26 @@ if (Test-Path -LiteralPath $hubStylePath) {
     }
     if ($hubStyleContent -notmatch '-webkit-line-clamp:\s*2') {
         Add-Failure 'hub.css must clamp compact-card descriptions to two lines'
+    }
+}
+
+$documentStylePath = Join-Path $root 'docs.css'
+if (Test-Path -LiteralPath $documentStylePath) {
+    $documentStyle = Get-Content -LiteralPath $documentStylePath -Raw -Encoding UTF8
+    $requiredDocumentStylePatterns = [ordered]@{
+        'light color scheme' = 'color-scheme:\s*light'
+        'horizontal table containment' = '\.table-frame\s*\{[\s\S]*?overflow-x:\s*auto'
+        'table keyboard focus' = '\.table-frame:focus-visible'
+        'mobile breakpoint' = '@media\s*\(max-width:\s*760px\)'
+        'reduced motion rule' = '@media\s*\(prefers-reduced-motion:\s*reduce\)'
+    }
+    foreach ($entry in $requiredDocumentStylePatterns.GetEnumerator()) {
+        if ($documentStyle -notmatch $entry.Value) {
+            Add-Failure "docs.css missing $($entry.Key)"
+        }
+    }
+    if ($documentStyle -match '(?:linear|radial)-gradient\(') {
+        Add-Failure 'docs.css must not use decorative gradients'
     }
 }
 
