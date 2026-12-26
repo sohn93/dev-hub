@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Heosi 개발 허브의 문서 공개 상태를 관리하는 로컬 설정 화면" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>허브 설정 — Heosi 개발 허브</title>
+    <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="settings-header">
+      <div class="settings-wrap header-inner">
+        <div class="title-block">
+          <span class="local-label">LOCAL</span>
+          <h1>허브 설정</h1>
+        </div>
+        <a class="preview-link" href="index.html" target="_blank" rel="noreferrer">허브 미리보기 ↗</a>
+      </div>
+    </header>
+
+    <main class="settings-wrap settings-main" id="main">
+      <div class="loading-state" id="settings-loading">설정을 불러오는 중…</div>
+      <div class="error-state" id="settings-error" hidden></div>
+
+      <div id="settings-app" hidden>
+        <section class="summary-grid" aria-label="문서 요약">
+          <div><span>전체</span><strong id="count-total">0</strong></div>
+          <div><span>공개</span><strong id="count-visible">0</strong></div>
+          <div><span>숨김</span><strong id="count-hidden">0</strong></div>
+          <div class="summary-changed"><span>변경</span><strong id="count-changed">0</strong></div>
+        </section>
+
+        <section class="filter-panel" aria-label="문서 필터">
+          <label class="search-field">
+            <span>검색</span>
+            <input id="settings-search" type="search" placeholder="문서명 · URL" autocomplete="off" />
+          </label>
+          <label>
+            <span>프로젝트</span>
+            <select id="filter-project"><option value="all">모든 프로젝트</option></select>
+          </label>
+          <label>
+            <span>섹션</span>
+            <select id="filter-section"><option value="all">모든 섹션</option></select>
+          </label>
+          <label>
+            <span>상태</span>
+            <select id="filter-status">
+              <option value="all">모든 상태</option>
+              <option value="진행중">진행중</option>
+              <option value="초안">초안</option>
+              <option value="완료">완료</option>
+              <option value="상시">상시</option>
+            </select>
+          </label>
+          <label>
+            <span>공개</span>
+            <select id="filter-visibility">
+              <option value="all">전체</option>
+              <option value="visible">공개</option>
+              <option value="hidden">숨김</option>
+            </select>
+          </label>
+        </section>
+
+        <div id="settings-rows"></div>
+        <div class="empty-state" id="settings-empty" hidden>조건에 맞는 문서가 없습니다.</div>
+      </div>
+    </main>
+
+    <div class="action-dock" aria-label="설정 작업">
+      <div class="settings-wrap action-inner">
+        <span id="change-label" aria-live="polite">변경 없음</span>
+        <div class="action-buttons">
+          <button class="button button-secondary" id="reset-settings" type="button" disabled>되돌리기</button>
+          <button class="button button-primary" id="save-settings" type="button" disabled>저장</button>
+          <button class="button button-dark" id="commit-settings" type="button" disabled>Git 반영</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="settings-toast" role="status" aria-live="polite" hidden></div>
+    <script src="settings.js?v=20261013"></script>
+  </body>
+</html>
+

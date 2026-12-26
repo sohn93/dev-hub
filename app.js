@@ -52,7 +52,9 @@
 
   function allCards(data) {
     return data.sections.flatMap((section) =>
-      section.cards.map((card) => ({ ...card, sectionId: section.id }))
+      section.cards
+        .filter((card) => card.share !== false)
+        .map((card) => ({ ...card, sectionId: section.id }))
     );
   }
 
@@ -62,14 +64,16 @@
       .map((section, sectionIndex) => ({
         ...section,
         sectionIndex,
-        cards: sortCards(section.cards).filter((card) =>
-          matchesCard(
-            { ...card, projectLabel: projectMap.get(card.project)?.label || "" },
-            query,
-            project,
-            section.label
-          )
-        ),
+        cards: sortCards(section.cards)
+          .filter((card) => card.share !== false)
+          .filter((card) =>
+            matchesCard(
+              { ...card, projectLabel: projectMap.get(card.project)?.label || "" },
+              query,
+              project,
+              section.label
+            )
+          ),
       }))
       .filter((section) => section.cards.length > 0);
   }
@@ -328,6 +332,6 @@
     }
   }
 
-  return { normalize, cardSearchText, matchesCard, sortCards, escapeHtml, visibleSections };
+  return { normalize, cardSearchText, matchesCard, sortCards, escapeHtml, allCards, visibleSections };
 });
 
